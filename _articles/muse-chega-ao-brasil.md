@@ -2,6 +2,11 @@
 title: "Muse, o agente pessoal de IA da Meta, chega ao Brasil"
 date: 2026-12-04 00:00:00 -0300
 description: "A Meta lançou o Muse no Brasil em 3 de dezembro de 2026, em português, com mais de 20 parceiros brasileiros e a promessa de um agente que executa tarefas — não só responde. O que foi anunciado, o que já dá para usar e o que ainda precisa de prova."
+image:
+  path: /assets/images/og/muse-chega-ao-brasil.png
+  alt: "Capa do Tech Blog Bargainly: Jolly, o mascote do Muse, sob um holofote, cercado por cards de compras, agenda, ingresso e aprovação e um celular com chat, com o mapa do Brasil ao fundo e o título Muse chega ao Brasil."
+  width: 1200
+  height: 630
 tags: [ia, agentes, meta, brasil, building-in-public]
 ---
 
