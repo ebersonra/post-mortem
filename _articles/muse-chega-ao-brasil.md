@@ -7,7 +7,7 @@ tags: [ia, agentes, meta, brasil, building-in-public]
 
 # Muse, o agente pessoal de IA da Meta, chega ao Brasil
 
-Em 3 de dezembro de 2026, a Meta lançou o Muse no Brasil. É o agente pessoal de IA da empresa, e o Brasil está entre os primeiros países do mundo a recebê-lo, segundo o anúncio da Meta. Escrevo isto como engenheiro que opera uma squad de agentes no dia a dia e que já usa um agente pessoal para trabalhar — então a pergunta que me interessa não é se o Muse responde bem, e sim se ele executa tarefas de verdade, com as aprovações certas no caminho.
+Em 3 de dezembro de 2026, a Meta lançou o Muse no Brasil. É o agente pessoal de IA da empresa, e o Brasil está entre os primeiros países do mundo a recebê-lo, segundo o anúncio da Meta. Escrevo isto como engenheiro que opera uma squad de agentes de IA. *(Nota: quem são os agentes da minha squad e qual o papel de cada um está em [Apresentando o squad](/artigos/apresentando-o-squad.html) e em [Por que troquei um assistente de IA por uma squad de agentes especializados](/artigos/squad-de-agentes-especializados.html). Os nomes são personas inspiradas em referências da área, usadas só para dar identidade a cada função, sem qualquer envolvimento das pessoas reais.)* A pergunta que me interessa não é se o Muse responde bem, e sim se ele executa tarefas de verdade, com as aprovações certas no caminho.
 
 ## O que foi anunciado
 
@@ -24,8 +24,8 @@ O ponto central do lançamento brasileiro são os conectores: mais de 20 parceir
 Os grupos anunciados:
 
 - **Compras:** Magalu, Shopee, VTEX e Gocase.
-- **Moda e beleza:** Lojas Renner S.A. (Renner, Youcom e Camicado), Grupo Boticário, Natura/Avon, Grupo Soma, Arezzo&Co e Riachuelo.
-- **Supermercado e delivery:** Grupo Carrefour Brasil e Rappi.
+- **Moda e beleza:** Lojas Renner S.A. (Renner, Youcom e Camicado), Grupo Boticário, Natura/Avon, Grupo Soma (Reserva, FARM e outras marcas), Barbour’s Beauty, Kokeshi, Apice, Arezzo&Co (Arezzo, Schutz, Anacapri e Vans) e Riachuelo.
+- **Supermercado e delivery:** Grupo Carrefour Brasil (Carrefour, Atacadão e Sam’s Club) e Rappi.
 - **Viagens e mobilidade:** Decolar, CVC, Localiza, Kavak e Movida.
 - **Saúde e bem-estar:** RD Saúde e Wellhub.
 - **Educação:** Cogna.
@@ -33,7 +33,7 @@ Os grupos anunciados:
 
 Na prática, a proposta é comparar preços entre lojas, acompanhar um pedido, consultar um voo ou comprar ingressos de cinema na mesma conversa, sem trocar de aplicativo. A decisão final sobre o que reservar ou comprar é sempre sua, segundo a Meta — e essa frase importa mais do que a lista de parceiros: um agente que compra sem a sua aprovação não é um assistente, é um risco.
 
-> “O Muse é o agente de IA pessoal da Meta, feito para tirar coisas da sua lista de tarefas. O Brasil está entre os primeiros lugares do mundo a recebê-lo, o que reforça o nosso compromisso com o país, um dos mercados mais estratégicos para a Meta.” — Conrado Leister, VP da Meta no Brasil, no anúncio (03/12/2026).
+> “O Muse é o agente de IA pessoal da Meta, feito para tirar coisas da sua lista de tarefas. O Brasil está entre os primeiros lugares do mundo a recebê-lo, o que reforça o nosso compromisso com o país, um dos mercados mais estratégicos para a Meta. E, para um país tão conectado como o nosso, faz todo sentido que o Muse chegue integrado às marcas que já fazem parte do dia a dia dos brasileiros, sempre com você no controle.” — Conrado Leister, VP da Meta no Brasil, no anúncio (03/12/2026).
 
 ## Espaços e a Secure VM
 
@@ -52,11 +52,11 @@ flowchart LR
 
 Esse desenho é o que separa um agente de um chatbot com acesso à internet: o trabalho acontece num computador dedicado, com credenciais fora do alcance do modelo, e com um portão de aprovação antes de qualquer efeito externo.
 
-## O contexto da semana
+## O contexto do lançamento
 
 O lançamento não aconteceu no vazio. Segundo o Canaltech (03/12/2026), ele ocorreu um dia após a OpenAI ampliar o acesso aos Dots do ChatGPT no Brasil e o Google disponibilizar gratuitamente o modo Tarefas (Tasks) do Gemini para os brasileiros. Três propostas diferentes para a mesma ideia — um agente que trabalha por você em segundo plano — chegaram ao país praticamente juntas.
 
-A diferença entre elas, no primeiro dia, é de distribuição: o Muse tem aplicativo independente e WhatsApp, enquanto os Dots vivem dentro do ChatGPT e as Tarefas, dentro do Gemini, segundo o Canaltech.
+A diferença entre elas, no primeiro dia, não é só de distribuição: o Muse tem aplicativo independente e WhatsApp, enquanto os Dots vivem dentro do ChatGPT, para assinantes de planos pagos da OpenAI, e as Tarefas, dentro do Gemini, com uma modalidade gratuita, segundo o Canaltech.
 
 ## O que ainda não está provado
 
