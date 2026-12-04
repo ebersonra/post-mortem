@@ -85,6 +85,8 @@ Sobre custo, segundo [checagem do Tecnoblog no aplicativo](https://tecnoblog.net
 
 Você já testou o Muse no Brasil? O que ele conseguiu resolver sozinho — e onde ele errou?
 
+Mascote Jolly: [Divulgação/Meta](https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/)
+
 ## Fontes
 
 - Meta — [Muse, o agente pessoal de IA da Meta, chega ao Brasil](https://about.fb.com/br/news/2026/12/muse-o-agente-pessoal-de-ia-da-meta-chega-ao-brasil/) (03/12/2026)
