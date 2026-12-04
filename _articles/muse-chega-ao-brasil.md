@@ -31,6 +31,8 @@ Os grupos anunciados:
 - **Educação:** Cogna.
 - **Entretenimento:** Cinépolis e Ticketmaster.
 
+A Natura confirmou, em [comunicado de 3 de dezembro de 2026](https://ri.natura.com.br/noticias/muse-chega-ao-brasil-e-natura-integra-o-agente-de-ia-a-sua-experiencia-de-compra/), que o Muse se integra à experiência de compra da Natura e da Avon no ambiente digital, com o cliente no controle até a aprovação da compra.
+
 Na prática, a proposta é comparar preços entre lojas, acompanhar um pedido, consultar um voo ou comprar ingressos de cinema na mesma conversa, sem trocar de aplicativo. A decisão final sobre o que reservar ou comprar é sempre sua, segundo a Meta — e essa frase importa mais do que a lista de parceiros: um agente que compra sem a sua aprovação não é um assistente, é um risco.
 
 > “O Muse é o agente de IA pessoal da Meta, feito para tirar coisas da sua lista de tarefas. O Brasil está entre os primeiros lugares do mundo a recebê-lo, o que reforça o nosso compromisso com o país, um dos mercados mais estratégicos para a Meta. E, para um país tão conectado como o nosso, faz todo sentido que o Muse chegue integrado às marcas que já fazem parte do dia a dia dos brasileiros, sempre com você no controle.” — Conrado Leister, VP da Meta no Brasil, no anúncio (03/12/2026).
@@ -60,14 +62,14 @@ A diferença entre elas, no primeiro dia, não é só de distribuição: o Muse 
 
 ## O que ainda não está provado
 
-Anúncio é anúncio. No primeiro dia, o Canaltech testou o Muse no Brasil e encontrou limitações: a pesquisa de preços apresentou limitações e o agente cometeu erros ao sugerir eventos, segundo o teste (03/12/2026). No mesmo teste, o Muse informou que teve o acesso à Amazon Brasil bloqueado — a Amazon restringe o acesso do agente desde setembro, sob a justificativa de que a ferramenta navegava pelo site sem autorização prévia e sem se identificar adequadamente como um agente automatizado, segundo o Canaltech.
+Anúncio é anúncio. No primeiro dia, o Canaltech testou o Muse no Brasil: a pesquisa de preços apresentou limitações e o agente cometeu erros ao sugerir eventos, segundo o teste (03/12/2026). No mesmo teste, o Muse informou que teve o acesso à Amazon Brasil bloqueado — a Amazon restringe o acesso do agente desde setembro, sob a justificativa de que a ferramenta navegava pelo site sem autorização prévia e sem se identificar adequadamente como um agente automatizado, segundo o Canaltech.
 
 Dois cuidados seguem valendo, e valem para qualquer agente, não só para o Muse:
 
 - **Preço e disponibilidade precisam de confirmação.** Se o agente diz que achou o menor preço, confira na loja antes de aprovar a compra. O teste do primeiro dia mostrou que essa camada ainda falha.
 - **Conector liberado aos poucos não é conector disponível.** A Meta diz que os recursos dos conectores continuarão sendo disponibilizados gradualmente. Vale testar o parceiro que você realmente usa antes de contar com ele.
 
-Sobre custo, segundo checagem do Tecnoblog no aplicativo (03/12/2026), além da versão gratuita há dois planos pagos, ambos com o Muse Wonder, modelo mais avançado da Meta lançado em outubro: Power, a partir de R$ 86 por mês, e Máximo, a partir de R$ 429 por mês. Preços de aplicativo mudam — confira no app antes de assinar.
+Sobre custo, segundo [checagem do Tecnoblog no aplicativo](https://tecnoblog.net/noticias/meta-peita-chatgpt-e-libera-agente-24x7-de-graca-no-brasil/) (03/12/2026), além da versão gratuita há dois planos pagos, ambos com o Muse Wonder, modelo mais avançado da Meta lançado em outubro: Power, a partir de R$ 86 por mês, e Máximo, a partir de R$ 429 por mês. No mesmo dia, o [TechTudo](https://www.techtudo.com.br/noticias/2026/12/meta-lanca-muse-no-brasil-conheca-agente-de-ia-e-o-que-ele-pode-fazer-edapps.ghtml) registrou no app o Power a R$ 109 por mês e o Máximo a R$ 539 por mês. Preços de aplicativo mudam — confira no app antes de assinar.
 
 ## O que eu levo para a minha rotina
 
@@ -84,4 +86,5 @@ Você já testou o Muse no Brasil? O que ele conseguiu resolver sozinho — e on
 - Meta — [Muse chega ao Brasil conectado às marcas que fazem parte do dia a dia dos brasileiros](https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/) (03/12/2026)
 - Canaltech — [Muse chega ao Brasil: testamos o agente pessoal de IA da Meta](https://canaltech.com.br/inteligencia-artificial/muse-chega-ao-brasil-testamos-o-agente-pessoal-de-ia-da-meta/) (03/12/2026)
 - Tecnoblog — [Meta peita ChatGPT e libera agente 24x7 de graça no Brasil](https://tecnoblog.net/noticias/meta-peita-chatgpt-e-libera-agente-24x7-de-graca-no-brasil/) (03/12/2026)
+- TechTudo — [Meta lança Muse no Brasil; conheça agente de IA e o que ele pode fazer](https://www.techtudo.com.br/noticias/2026/12/meta-lanca-muse-no-brasil-conheca-agente-de-ia-e-o-que-ele-pode-fazer-edapps.ghtml), Raphael Alves, 03/12/2026 (Power a R$ 109/mês e Máximo a R$ 539/mês, segundo checagem no app)
 - Natura RI — [Muse chega ao Brasil e Natura integra o agente de IA à sua experiência de compra](https://ri.natura.com.br/noticias/muse-chega-ao-brasil-e-natura-integra-o-agente-de-ia-a-sua-experiencia-de-compra/) (03/12/2026)
