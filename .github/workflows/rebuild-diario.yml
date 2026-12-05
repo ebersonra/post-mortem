@@ -23,6 +23,10 @@ on:
     # O minuto 7 evita o atraso típico dos crons na hora cheia.
     - cron: "7 10 * * *"
   workflow_dispatch:
+  # TEMPORÁRIO: só para validar o POST /pages/builds com o token padrão
+  # nesta branch. Remover antes do merge / no commit seguinte.
+  push:
+    branches: [ci/rebuild-diario]
 
 permissions: {}
 
