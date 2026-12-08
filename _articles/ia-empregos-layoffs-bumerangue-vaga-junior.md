@@ -1,6 +1,6 @@
 ---
 title: "IA e empregos: layoffs, recontratação bumerangue e a vaga júnior travada"
-date: 2026-12-12 00:00:00 -0300
+date: 2026-12-09 00:00:00 -0300
 description: "Goldman, Challenger, OECD, Stanford e Gartner dizem coisas diferentes sobre IA e emprego, e todas cabem na mesma foto. O que os dados mostram de fato, o que é só previsão e por que cortar a porta de entrada quebra a formação de quem vai ser sênior amanhã."
 image:
   path: /assets/images/og/ia-empregos-layoffs-bumerangue-vaga-junior.png
