@@ -1,6 +1,6 @@
 ---
 title: "Vibe coding barateou o código, não o software: o que muda no valor do que eu entrego"
-date: 2026-12-08 12:00:00 -0300
+date: 2026-12-08 00:00:00 -0300
 description: "Esta semana o Hacker News e o Reddit discutiram se todo software ficou de graça. Como engenheiro que opera uma squad de agentes, minha leitura é outra: gerar código ficou barato, mas revisar, manter e responder pelo software continua custando caro."
 image:
   path: /assets/images/og/vibe-coding-valor-do-software.png
