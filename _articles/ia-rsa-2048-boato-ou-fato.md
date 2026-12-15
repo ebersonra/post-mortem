@@ -1,6 +1,6 @@
 ---
 title: "RSA-2048 continua de pé. O alerta da IA em criptografia, não"
-date: 2026-12-16 00:00:00 -0300
+date: 2026-12-15 09:00:00 -0300
 description: "Um boato disse que a IA quebrou o RSA-2048 e o Musk repetiu. Fui às fontes primárias: nenhuma quebra pública, mas NSA, OpenAI e Anthropic confirmaram descobertas sem nome que mudaram o prazo de migração. O que é confirmado, o que é reportado, o que é boato, e o que um engenheiro faz agora."
 image:
   path: /assets/images/og/ia-rsa-2048-boato-ou-fato.png
