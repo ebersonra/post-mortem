@@ -1,0 +1,49 @@
+# Pedido diário de rebuild do GitHub Pages (build_type: legacy).
+#
+# Com future: false, um artigo já mergeado na main só entra no ar no
+# build do dia da data (ou depois). Sem este workflow, a home pode
+# mostrar o card enquanto a URL dá 404 até alguém lembrar de rebuildar.
+#
+# Este workflow NÃO muda a aprovação: artigos só publicam com o OK e
+# o merge do Eberson. Só faz um artigo já aprovado e já mergeado
+# aparecer na data certa.
+#
+# HOW TO UNBLOCK a failing run:
+#   1. Dispare este workflow manualmente (Actions → Rebuild diário do Pages → Run workflow).
+#   2. Ou re-rode o último run do workflow pages-build-deployment
+#      (método manual já aprovado).
+#
+# Observação: o GitHub desativa workflows agendados após 60 dias sem
+# atividade no repositório.
+name: Rebuild diário do Pages
+
+on:
+  schedule:
+    # 10:00 UTC = 07:00 BRT (America/Sao_Paulo, UTC-3, sem horário de verão).
+    # O minuto 7 evita o atraso típico dos crons na hora cheia.
+    - cron: "7 10 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rebuild-diario-pages
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    name: Pedir rebuild do Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write # POST /pages/builds exige esta permissão no token padrão
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Pedir rebuild do GitHub Pages
+        run: |
+          set -euo pipefail
+          if ! gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"; then
+            echo "::error::Falha ao pedir o rebuild do Pages. Para destravar: dispare este workflow manualmente (Actions → Rebuild diário do Pages → Run workflow) ou re-rode o último run de pages-build-deployment (método manual já aprovado)."
+            exit 1
+          fi
