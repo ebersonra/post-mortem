@@ -54,6 +54,17 @@ jobs:
           echo "OK: ${#files[@]} post-mortem(s) com date válida"
       - name: Build site
         run: bundle exec jekyll build
+      - name: Assert Natal assets on all HTML pages
+        run: bash tests/natal-pages.sh
+      - name: Test Natal date window (America/Sao_Paulo)
+        run: node tests/natal-dates.test.mjs
+      - name: Test Natal snow physics
+        run: node tests/natal-snow.test.mjs
+      - name: Test Natal hat clearance
+        run: |
+          npm install playwright --no-save
+          npx playwright install chromium
+          node tests/natal-hat-metrics.test.mjs
       - name: Assert article output and mixed listing
         run: |
           set -euo pipefail

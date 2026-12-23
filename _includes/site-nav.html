@@ -9,6 +9,10 @@
     <a href="{{ '/artigos/' | relative_url }}"{% if page.url contains '/artigos/' and page.layout != 'article' %} aria-current="page"{% endif %}>Artigos</a>
     <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>Projetos</a>
     <a href="{{ '/archive/' | relative_url }}"{% if page.url contains '/archive/' %} aria-current="page"{% endif %}>Arquivo</a>
+    <button type="button" class="theme-toggle natal-snow-toggle natal-only" data-natal-snow-toggle aria-pressed="false" aria-label="Pausar ou retomar a neve da edição de Natal">
+      <span class="natal-snow-toggle__icon" aria-hidden="true">❄</span>
+      <span class="natal-snow-toggle__label">Pausar neve e luzes</span>
+    </button>
     <button type="button" class="theme-toggle" data-theme-toggle aria-label="Alternar edição diurna ou noturna">
       <span class="theme-toggle__icon" aria-hidden="true">◐</span>
       <span class="theme-toggle__label">Edição</span>

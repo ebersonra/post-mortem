@@ -10,6 +10,7 @@
   {% when 6 %}{% assign weekday_pt = 'Sábado' %}
 {% endcase %}
 <div class="masthead">
+  {% include natal-decorations.html %}
   <p class="masthead__dateline">
     <span class="masthead__edition">Edição digital</span>
     <span class="masthead__dateline-sep" aria-hidden="true">·</span>
@@ -19,7 +20,8 @@
   </p>
   <div class="rule rule--thin" aria-hidden="true"></div>
   <p class="masthead__title-wrap">
-    <a class="masthead__title" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <a class="masthead__title" href="{{ '/' | relative_url }}"><span class="natal-hat-anchor natal-only" aria-hidden="true"></span>{{ site.title | escape }}</a>
+    {% include natal-title-hat.html %}
   </p>
   <div class="rule rule--double" aria-hidden="true"></div>
 </div>
