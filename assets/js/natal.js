@@ -192,28 +192,139 @@
     });
   }
 
+  function titleTextNode(title) {
+    if (!title) return null;
+    for (var i = 0; i < title.childNodes.length; i++) {
+      var n = title.childNodes[i];
+      if (n.nodeType === Node.TEXT_NODE && n.textContent.trim()) return n;
+    }
+    return null;
+  }
+
+  function letterRect(title, index) {
+    var tn = titleTextNode(title);
+    if (!tn) return null;
+    var len = tn.textContent.length;
+    var i = Math.max(0, Math.min(index, len - 1));
+    var range = document.createRange();
+    range.setStart(tn, i);
+    range.setEnd(tn, i + 1);
+    return range.getBoundingClientRect();
+  }
+
+  function rectsOverlap(a, b, gap) {
+    gap = gap || 0;
+    return !(
+      a.right < b.left - gap ||
+      a.left > b.right + gap ||
+      a.bottom < b.top - gap ||
+      a.top > b.bottom + gap
+    );
+  }
+
   function positionSantaHat() {
     var hat = document.querySelector(".natal-title-hat");
-    var anchor = document.querySelector(".natal-hat-anchor");
+    var title = document.querySelector(".masthead__title");
+    var dateline = document.querySelector(".masthead__dateline");
     var wrap = document.querySelector(".masthead__title-wrap");
-    if (!hat || !anchor || !wrap) return;
-    var rect = anchor.getBoundingClientRect();
+    if (!hat || !title || !wrap) return;
+
+    var tn = titleTextNode(title);
+    if (!tn) return;
+    var text = tn.textContent.trim();
+    var anchorIdx = 0;
+    var letter = letterRect(title, anchorIdx);
+    if (!letter || !letter.width) return;
+
     var wrapRect = wrap.getBoundingClientRect();
-    var hatW = hat.offsetWidth || 36;
-    hat.style.left = rect.left - wrapRect.left - hatW * 0.08 + "px";
-    hat.style.top = rect.top - wrapRect.top - hatW * 0.92 + "px";
-    hat.style.transform = "rotate(-18deg)";
+    var hatW = hat.offsetWidth || 40;
+    var hatH = hat.offsetHeight || 34;
+    var left = letter.left + letter.width * 0.15 - wrapRect.left - hatW * 0.22;
+    var top = letter.top - wrapRect.top - hatH * 1.02;
+    hat.style.left = left + "px";
+    hat.style.top = top + "px";
+    hat.style.transform = "rotate(-14deg)";
+
+    var guard = 0;
+    while (guard < 6) {
+      guard++;
+      var hatR = hat.getBoundingClientRect();
+      var moved = false;
+      if (dateline) {
+        var dlR = dateline.getBoundingClientRect();
+        if (rectsOverlap(hatR, dlR, 2)) {
+          top += dlR.bottom - hatR.top + 4;
+          hat.style.top = top + "px";
+          moved = true;
+        }
+      }
+      hatR = hat.getBoundingClientRect();
+      for (var c = 0; c < tn.textContent.length; c++) {
+        var lr = letterRect(title, c);
+        if (!lr.width) continue;
+        var letterBox = {
+          left: lr.left,
+          right: lr.right,
+          top: lr.top + lr.height * 0.5,
+          bottom: lr.bottom,
+        };
+        if (rectsOverlap(hatR, letterBox, 1)) {
+          left += 2;
+          top += 2;
+          hat.style.left = left + "px";
+          hat.style.top = top + "px";
+          moved = true;
+          break;
+        }
+      }
+      if (!moved) break;
+    }
+  }
+
+  function hatMetrics() {
+    var hat = document.querySelector(".natal-title-hat");
+    var title = document.querySelector(".masthead__title");
+    var dateline = document.querySelector(".masthead__dateline");
+    if (!hat || hat.offsetParent === null) return { active: false };
+    var hatR = hat.getBoundingClientRect();
+    var dlOverlap = dateline ? rectsOverlap(hatR, dateline.getBoundingClientRect(), 0) : false;
+    var titleOverlap = false;
+    var tn = titleTextNode(title);
+    if (tn) {
+      for (var c = 0; c < tn.textContent.length; c++) {
+        var lr = letterRect(title, c);
+        if (!lr.width) continue;
+        var letterBox = {
+          left: lr.left,
+          right: lr.right,
+          top: lr.top + lr.height * 0.55,
+          bottom: lr.bottom,
+        };
+        if (rectsOverlap(hatR, letterBox, 0)) {
+          titleOverlap = true;
+          break;
+        }
+      }
+    }
+    return {
+      active: true,
+      width: window.innerWidth,
+      hat: { top: hatR.top, bottom: hatR.bottom, left: hatR.left, right: hatR.right },
+      datelineOverlap: dlOverlap,
+      titleOverlap: titleOverlap,
+    };
   }
 
   var resizeTimer;
   function onResize() {
-    if (!canvas) return;
     window.clearTimeout(resizeTimer);
     resizeTimer = window.setTimeout(function () {
-      var had = running;
-      resizeCanvas();
-      if (had && !document.hidden) {
-        drawSnowFrame(animTimeMs / 1000);
+      if (canvas && ctx) {
+        var had = running;
+        resizeCanvas();
+        if (had && !document.hidden) {
+          drawSnowFrame(animTimeMs / 1000);
+        }
       }
       positionSantaHat();
     }, 120);
@@ -236,6 +347,8 @@
         positionSantaHat();
       });
   });
+
+  window.__natalHatMetrics__ = hatMetrics;
 
   window.__natalSnowRuntime__ = {
     getFlakes: function () {

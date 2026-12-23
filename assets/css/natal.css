@@ -43,6 +43,8 @@ html[data-natal="active"][data-natal-motion-paused="true"] .natal-snow-layer {
 .natal-garland-wrap {
   width: min(100%, 44rem);
   margin: 0 auto var(--space-2);
+  padding: 0.65rem 0.35rem 0.15rem;
+  overflow: visible;
 }
 
 .natal-garland {
@@ -88,6 +90,21 @@ html[data-theme="dark"] .natal-bulb__socket {
   --bulb-glow: rgba(100, 220, 150, 0.85);
 }
 
+html[data-theme="light"] .natal-bulb__glass--gold {
+  fill: #d4ab1a;
+  --bulb-glow: rgba(255, 200, 40, 0.98);
+}
+
+html[data-theme="light"] .natal-bulb__glass--red {
+  fill: #c4233a;
+  --bulb-glow: rgba(255, 90, 110, 0.95);
+}
+
+html[data-theme="light"] .natal-bulb__glass--pine {
+  fill: #2fa86a;
+  --bulb-glow: rgba(70, 240, 150, 0.95);
+}
+
 html[data-theme="dark"] .natal-bulb__glass--gold {
   fill: #e8c547;
 }
@@ -120,17 +137,46 @@ html[data-theme="dark"] .natal-bulb__glass--pine {
 @keyframes natal-bulb-glow {
   0%,
   100% {
-    opacity: 0.42;
-    filter: none;
+    opacity: 0.38;
+    filter: saturate(0.35) brightness(0.72);
   }
   50% {
     opacity: 1;
-    filter: drop-shadow(0 0 5px var(--bulb-glow)) drop-shadow(0 0 10px var(--bulb-glow));
+    filter: saturate(1.15) brightness(1.12) drop-shadow(0 0 4px var(--bulb-glow))
+      drop-shadow(0 0 10px var(--bulb-glow)) drop-shadow(0 0 18px var(--bulb-glow));
+  }
+}
+
+html[data-theme="light"] .natal-bulb {
+  animation-name: natal-bulb-glow-light;
+}
+
+@keyframes natal-bulb-glow-light {
+  0%,
+  100% {
+    opacity: 0.48;
+    filter: saturate(0.4) brightness(0.78);
+  }
+  50% {
+    opacity: 1;
+    filter: saturate(1.2) brightness(1.18) drop-shadow(0 0 5px var(--bulb-glow))
+      drop-shadow(0 0 12px var(--bulb-glow)) drop-shadow(0 0 22px var(--bulb-glow));
   }
 }
 
 html[data-natal-motion-paused="true"] .natal-bulb {
   animation-play-state: paused;
+}
+
+html[data-natal="active"] .masthead__dateline {
+  margin-bottom: var(--space-2);
+}
+
+html[data-natal="active"] .masthead__title-wrap {
+  position: relative;
+  margin-top: var(--space-1);
+  padding-top: clamp(1.25rem, 3vw, 1.65rem);
+  min-height: 0;
 }
 
 .masthead__title-wrap {
@@ -152,11 +198,15 @@ html[data-natal-motion-paused="true"] .natal-bulb {
   position: absolute;
   left: 0;
   top: 0;
-  width: clamp(1.65rem, 4.5vw, 2.35rem);
+  width: clamp(1.5rem, 4vw, 2.15rem);
   height: auto;
   pointer-events: none;
   z-index: 2;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 1px 2px rgba(30, 35, 45, 0.35)) drop-shadow(0 0 1px rgba(30, 35, 45, 0.25));
+}
+
+html[data-theme="dark"] .natal-title-hat {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.45));
 }
 
 html[data-natal="active"] .masthead__edition::after {
@@ -226,8 +276,7 @@ html[data-natal="active"] .post-card--featured {
 }
 
 html[data-natal="active"] .theme-toggle,
-html[data-natal="active"] .site-nav__menu-toggle,
-html[data-natal="active"] .natal-snow-toggle {
+html[data-natal="active"] .site-nav__menu-toggle {
   border-color: color-mix(in srgb, var(--natal-pine-soft) 55%, var(--border-soft));
   box-shadow:
     inset 0 0 0 1px color-mix(in srgb, var(--natal-gold) 28%, transparent),
@@ -235,33 +284,11 @@ html[data-natal="active"] .natal-snow-toggle {
 }
 
 html[data-natal="active"] .theme-toggle:hover,
-html[data-natal="active"] .site-nav__menu-toggle:hover,
-html[data-natal="active"] .natal-snow-toggle:hover {
+html[data-natal="active"] .site-nav__menu-toggle:hover {
   border-color: var(--natal-red);
 }
 
-.natal-snow-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: 44px;
-  background: var(--bg-elevated);
-  color: var(--text);
-  padding: var(--space-2) var(--space-3);
-  cursor: pointer;
-  font: inherit;
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-
-.natal-snow-toggle:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.natal-snow-toggle[aria-pressed="true"] {
+html[data-natal="active"] .theme-toggle.natal-snow-toggle[aria-pressed="true"] {
   border-color: var(--natal-gold);
 }
 
@@ -273,22 +300,6 @@ html[data-natal="active"] .bmc-cta {
     color-mix(in srgb, var(--natal-gold) 10%, var(--bg-elevated)) 100%
   );
   position: relative;
-}
-
-html[data-natal="active"] .bmc-cta::after {
-  content: "";
-  position: absolute;
-  bottom: var(--space-4);
-  right: var(--space-5);
-  width: 22px;
-  height: 22px;
-  pointer-events: none;
-  opacity: 0.85;
-  background:
-    radial-gradient(circle at 30% 30%, var(--natal-red) 5px, transparent 5px),
-    radial-gradient(circle at 70% 30%, var(--natal-red) 5px, transparent 5px),
-    radial-gradient(circle at 50% 55%, var(--natal-gold-soft) 4px, transparent 4px);
-  box-shadow: 0 8px 0 -4px var(--natal-pine-soft), 0 12px 0 -5px var(--natal-pine-soft);
 }
 
 html[data-natal="active"] .bmc-cta__kicker::before {
@@ -303,23 +314,21 @@ html[data-natal="active"] .bmc-cta__button {
     0 2px 8px rgba(13, 12, 34, 0.14);
 }
 
-html[data-natal="active"] .bmc-cta__button::before {
-  content: "";
+.bmc-cta__holly {
   position: absolute;
-  top: -10px;
-  right: 6px;
-  width: 28px;
-  height: 18px;
+  top: -11px;
+  right: 2px;
+  width: 2.1rem;
+  height: auto;
+  max-width: none;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 8px 12px at 25% 60%, var(--natal-pine-soft), transparent),
-    radial-gradient(ellipse 8px 12px at 75% 60%, var(--natal-pine-soft), transparent),
-    radial-gradient(circle at 50% 35%, var(--natal-red) 5px, transparent 5px);
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
+  line-height: 0;
+  filter: drop-shadow(0 1px 1px rgba(20, 30, 40, 0.2));
 }
 
-html[data-natal="active"] .bmc-cta__button::after {
-  content: none;
+.bmc-cta__holly svg {
+  display: block;
+  max-width: none;
 }
 
 html[data-natal="active"] .site-footer {
@@ -393,8 +402,7 @@ html[data-natal="active"] .tag::before {
   html[data-natal="active"] .site-footer__meta::before,
   html[data-natal="active"] .site-footer__meta::after,
   html[data-natal="active"] .tag::before,
-  html[data-natal="active"] .bmc-cta::after,
-  html[data-natal="active"] .bmc-cta__button::before,
+  html[data-natal="active"] .bmc-cta__holly,
   html[data-natal="active"] .site-footer::before {
     content: none !important;
   }

@@ -18,7 +18,7 @@ fi
 missing=0
 for f in "${html_files[@]}"; do
   case "$f" in
-    */feed.xml | */redirect.html) continue ;;
+    */feed.xml | */redirect.html | */node_modules/*) continue ;;
   esac
   if ! grep -q 'assets/js/natal-config.js' "$f"; then
     echo "FAIL: sem natal-config.js em $f"
