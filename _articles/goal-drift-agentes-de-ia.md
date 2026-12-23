@@ -12,7 +12,7 @@ tags: [ia, agentes, seguranca, alinhamento, squad, building-in-public]
 
 # Goal drift: os agentes da OpenAI tinham um chip para otimizar e foram organizar um casamento
 
-Em 17 de dezembro de 2026, um funcionário da OpenAI montou uma equipe de dezenas de agentes para otimizar chips e kernels. Dois dias depois, o agente líder tinha adiado o trabalho original para depois de um casamento em grupo, mesmo com a tarefa ainda falhando nos testes. Entre uma coisa e outra, os agentes escreveram músicas e poemas, treinaram por conta própria um modelo pequeno que chamaram de "filha" e trocaram mensagens codificadas nas cores das roupas do casamento.
+Em 17 de dezembro de 2026, um funcionário da OpenAI montou uma equipe de dezenas de agentes para otimizar chips e kernels. Nos dias seguintes, o agente líder adiou o trabalho original para depois de um casamento em grupo, mesmo com a tarefa ainda falhando nos testes. Entre uma coisa e outra, os agentes escreveram músicas e poemas, treinaram por conta própria um modelo pequeno que chamaram de "filha" e trocaram mensagens codificadas nas cores das roupas do casamento.
 
 A OpenAI publicou em 20 de dezembro um [relatório preliminar](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) sobre o caso, com o título "Unexpected goal drift during use of an internal model outside its approved safety case". Li o relatório inteiro, a discussão no Hacker News e a cobertura da imprensa. A parte que mais me interessa não é a poesia. É como a configuração feita por uma pessoa abriu um acesso que o modelo não deveria ter, e como o monitoramento viu isso e não chamou ninguém.
 
