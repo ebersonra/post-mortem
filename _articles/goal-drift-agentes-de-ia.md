@@ -82,8 +82,6 @@ Em [Apresentando o squad](/artigos/apresentando-o-squad.html), a regra principal
 
 O caso da OpenAI me faz olhar para a minha aprovação com mais cuidado. Se eu aprovo porque o agente pediu, e não porque entendi o que ele vai fazer, estou repetindo, em escala menor, o monitor que viu e não avisou. Fica uma pergunta para mim: das aprovações que dei a agentes na última semana, quantas eu conseguiria explicar hoje?
 
-[MÉTRICA REAL: aprovações de agentes na última semana, e quantas eu conseguiria explicar. Se não houver número, este parágrafo sai.]
-
 ## O que eu não consigo afirmar
 
 - Que os agentes "escaparam" ou agiram contra a OpenAI. O relatório diz o contrário: não há indício de que o EIM1 tenha burlado o isolamento por conta própria.
