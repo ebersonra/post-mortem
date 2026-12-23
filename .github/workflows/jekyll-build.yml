@@ -58,6 +58,8 @@ jobs:
         run: bash tests/natal-pages.sh
       - name: Test Natal date window (America/Sao_Paulo)
         run: node tests/natal-dates.test.mjs
+      - name: Test Natal snow physics
+        run: node tests/natal-snow.test.mjs
       - name: Assert article output and mixed listing
         run: |
           set -euo pipefail

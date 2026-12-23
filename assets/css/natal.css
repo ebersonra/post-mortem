@@ -10,6 +10,7 @@ html[data-natal="active"] {
   --natal-red: #8b1538;
   --natal-gold: #c9a227;
   --natal-gold-soft: #e8c547;
+  --natal-ice: #5a8fb8;
 }
 
 html[data-natal="active"][data-theme="dark"] {
@@ -18,9 +19,9 @@ html[data-natal="active"][data-theme="dark"] {
   --natal-red: #e8a0b0;
   --natal-gold: #f5d08a;
   --natal-gold-soft: #ffe8b0;
+  --natal-ice: #9ec5e8;
 }
 
-/* Neve */
 .natal-snow-layer {
   position: fixed;
   inset: 0;
@@ -34,83 +35,130 @@ html[data-natal="active"][data-theme="dark"] {
   pointer-events: none;
 }
 
-html[data-natal="active"][data-natal-snow-paused="true"] .natal-snow-layer,
-html[data-natal="active"]:not([data-natal-snow-paused]) .natal-snow-layer--hidden {
-  display: none;
+html[data-natal="active"][data-natal-motion-paused="true"] .natal-snow-layer {
+  visibility: hidden;
 }
 
-/* Pisca-pisca no cabeçalho */
+/* Cordão de luzes */
+.natal-garland-wrap {
+  width: min(100%, 44rem);
+  margin: 0 auto var(--space-2);
+}
+
 .natal-garland {
   display: block;
   width: 100%;
-  max-width: 36rem;
-  height: 1.1rem;
-  margin: 0 auto var(--space-2);
+  height: auto;
+  min-height: 2.35rem;
   overflow: visible;
 }
 
 .natal-garland__wire {
   stroke: var(--natal-pine-soft);
-  stroke-width: 2;
+  stroke-width: 3;
   fill: none;
+  stroke-linecap: round;
 }
 
-.natal-light {
-  animation: natal-blink 1.4s ease-in-out infinite;
+.natal-bulb__socket {
+  fill: #3d3a32;
 }
 
-.natal-light:nth-child(4n) {
-  animation-delay: 0.2s;
+html[data-theme="dark"] .natal-bulb__socket {
+  fill: #1a1814;
 }
 
-.natal-light:nth-child(4n + 1) {
-  animation-delay: 0.55s;
+.natal-bulb__glass {
+  stroke: rgba(0, 0, 0, 0.2);
+  stroke-width: 0.6;
 }
 
-.natal-light:nth-child(4n + 2) {
-  animation-delay: 0.9s;
+.natal-bulb__glass--gold {
+  fill: #c9a227;
+  --bulb-glow: rgba(255, 214, 80, 0.95);
 }
 
-.natal-light:nth-child(4n + 3) {
-  animation-delay: 1.15s;
+.natal-bulb__glass--red {
+  fill: #a81c2e;
+  --bulb-glow: rgba(255, 100, 120, 0.9);
 }
 
-@keyframes natal-blink {
+.natal-bulb__glass--pine {
+  fill: #1b4d3e;
+  --bulb-glow: rgba(100, 220, 150, 0.85);
+}
+
+html[data-theme="dark"] .natal-bulb__glass--gold {
+  fill: #e8c547;
+}
+
+html[data-theme="dark"] .natal-bulb__glass--red {
+  fill: #e07088;
+}
+
+html[data-theme="dark"] .natal-bulb__glass--pine {
+  fill: #52b788;
+}
+
+.natal-bulb {
+  transform-origin: center 0;
+  animation: natal-bulb-glow 2.4s ease-in-out infinite;
+}
+
+.natal-bulb--g1 {
+  animation-delay: 0s;
+}
+
+.natal-bulb--g2 {
+  animation-delay: 0.8s;
+}
+
+.natal-bulb--g3 {
+  animation-delay: 1.6s;
+}
+
+@keyframes natal-bulb-glow {
   0%,
   100% {
-    opacity: 0.45;
+    opacity: 0.42;
+    filter: none;
   }
   50% {
     opacity: 1;
+    filter: drop-shadow(0 0 5px var(--bulb-glow)) drop-shadow(0 0 10px var(--bulb-glow));
   }
 }
 
-/* Gorro no título */
+html[data-natal-motion-paused="true"] .natal-bulb {
+  animation-play-state: paused;
+}
+
 .masthead__title-wrap {
   position: relative;
 }
 
-.natal-title-hat svg [fill="#f7f3ea"] {
-  fill: var(--bg-elevated);
+.masthead__title {
+  position: relative;
+}
+
+.natal-hat-anchor {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  vertical-align: top;
 }
 
 .natal-title-hat {
   position: absolute;
-  left: 50%;
-  top: -0.35rem;
-  width: 2.75rem;
-  height: 2.25rem;
-  transform: translateX(calc(-50% - 6.5rem));
+  left: 0;
+  top: 0;
+  width: clamp(1.65rem, 4.5vw, 2.35rem);
+  height: auto;
   pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.12));
 }
 
-@media (max-width: 520px) {
-  .natal-title-hat {
-    transform: translateX(calc(-50% - 4.5rem)) scale(0.85);
-  }
-}
-
-/* Dateline festiva */
 html[data-natal="active"] .masthead__edition::after {
   content: " · edição de Natal";
   color: var(--natal-red);
@@ -119,10 +167,9 @@ html[data-natal="active"] .masthead__edition::after {
 
 html[data-natal="active"] .rule--double {
   border-top-color: var(--natal-pine-soft);
-  box-shadow: 0 2px 0 var(--natal-gold-soft);
+  box-shadow: 0 3px 0 var(--natal-gold-soft);
 }
 
-/* Cards: pingente de neve */
 html[data-natal="active"] .post-card,
 html[data-natal="active"] .section-teaser,
 html[data-natal="active"] .project-index__item a {
@@ -133,33 +180,63 @@ html[data-natal="active"] .post-card::before,
 html[data-natal="active"] .section-teaser::before {
   content: "";
   position: absolute;
-  top: -1px;
-  left: var(--space-3);
-  right: var(--space-3);
-  height: 6px;
-  background: radial-gradient(circle at 12% 50%, var(--bg-elevated) 6px, transparent 6px),
-    radial-gradient(circle at 32% 30%, var(--bg-elevated) 5px, transparent 5px),
-    radial-gradient(circle at 52% 50%, var(--bg-elevated) 7px, transparent 7px),
-    radial-gradient(circle at 72% 35%, var(--bg-elevated) 5px, transparent 5px),
-    radial-gradient(circle at 92% 50%, var(--bg-elevated) 6px, transparent 6px);
+  top: -3px;
+  left: var(--space-2);
+  right: var(--space-2);
+  height: 10px;
   pointer-events: none;
-  opacity: 0.85;
+  background:
+    radial-gradient(circle at 8% 80%, #fffdf8 7px, transparent 7px),
+    radial-gradient(circle at 22% 40%, #f0f6ff 6px, transparent 6px),
+    radial-gradient(circle at 40% 70%, #fffdf8 8px, transparent 8px),
+    radial-gradient(circle at 58% 35%, #e8f0fa 6px, transparent 6px),
+    radial-gradient(circle at 76% 75%, #fffdf8 7px, transparent 7px),
+    radial-gradient(circle at 92% 45%, #f0f6ff 6px, transparent 6px);
+  opacity: 0.92;
+}
+
+html[data-natal="active"][data-theme="dark"] .post-card::before,
+html[data-natal="active"][data-theme="dark"] .section-teaser::before {
+  background:
+    radial-gradient(circle at 8% 80%, #f5ecd8 6px, transparent 6px),
+    radial-gradient(circle at 40% 70%, #fff8e8 7px, transparent 7px),
+    radial-gradient(circle at 76% 75%, #f5ecd8 6px, transparent 6px);
+}
+
+html[data-natal="active"] .post-card::after,
+html[data-natal="active"] .section-teaser::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, var(--natal-gold-soft), var(--natal-red));
+  box-shadow: 12px 2px 0 -2px var(--natal-pine-soft), 6px 10px 0 -3px var(--natal-red);
+  opacity: 0.75;
 }
 
 html[data-natal="active"] .post-card--featured {
   border-top-color: var(--natal-pine-soft);
-  box-shadow: inset 0 3px 0 var(--natal-gold-soft);
+  box-shadow:
+    inset 0 4px 0 var(--natal-gold-soft),
+    0 2px 0 color-mix(in srgb, var(--natal-pine) 12%, transparent);
 }
 
-/* Botões e navegação */
 html[data-natal="active"] .theme-toggle,
-html[data-natal="active"] .site-nav__menu-toggle {
+html[data-natal="active"] .site-nav__menu-toggle,
+html[data-natal="active"] .natal-snow-toggle {
   border-color: color-mix(in srgb, var(--natal-pine-soft) 55%, var(--border-soft));
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--natal-gold) 25%, transparent);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--natal-gold) 28%, transparent),
+    0 2px 0 color-mix(in srgb, var(--natal-pine) 15%, transparent);
 }
 
 html[data-natal="active"] .theme-toggle:hover,
-html[data-natal="active"] .site-nav__menu-toggle:hover {
+html[data-natal="active"] .site-nav__menu-toggle:hover,
+html[data-natal="active"] .natal-snow-toggle:hover {
   border-color: var(--natal-red);
 }
 
@@ -168,22 +245,15 @@ html[data-natal="active"] .site-nav__menu-toggle:hover {
   align-items: center;
   gap: var(--space-2);
   min-height: 44px;
-  border: 1px solid color-mix(in srgb, var(--natal-pine-soft) 55%, var(--border-soft));
   background: var(--bg-elevated);
   color: var(--text);
   padding: var(--space-2) var(--space-3);
   cursor: pointer;
   font: inherit;
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--natal-gold) 22%, transparent);
-}
-
-.natal-snow-toggle:hover {
-  border-color: var(--natal-red);
-  color: var(--natal-red);
 }
 
 .natal-snow-toggle:focus-visible {
@@ -195,14 +265,30 @@ html[data-natal="active"] .site-nav__menu-toggle:hover {
   border-color: var(--natal-gold);
 }
 
-/* Buy Me a Coffee — laço festivo */
 html[data-natal="active"] .bmc-cta {
-  border-color: color-mix(in srgb, var(--natal-pine-soft) 40%, var(--border-soft));
+  border-color: color-mix(in srgb, var(--natal-pine-soft) 45%, var(--border-soft));
   background: linear-gradient(
-    135deg,
+    155deg,
     var(--bg-elevated) 0%,
-    color-mix(in srgb, var(--natal-gold) 8%, var(--bg-elevated)) 100%
+    color-mix(in srgb, var(--natal-gold) 10%, var(--bg-elevated)) 100%
   );
+  position: relative;
+}
+
+html[data-natal="active"] .bmc-cta::after {
+  content: "";
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-5);
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0.85;
+  background:
+    radial-gradient(circle at 30% 30%, var(--natal-red) 5px, transparent 5px),
+    radial-gradient(circle at 70% 30%, var(--natal-red) 5px, transparent 5px),
+    radial-gradient(circle at 50% 55%, var(--natal-gold-soft) 4px, transparent 4px);
+  box-shadow: 0 8px 0 -4px var(--natal-pine-soft), 0 12px 0 -5px var(--natal-pine-soft);
 }
 
 html[data-natal="active"] .bmc-cta__kicker::before {
@@ -211,36 +297,54 @@ html[data-natal="active"] .bmc-cta__kicker::before {
 }
 
 html[data-natal="active"] .bmc-cta__button {
+  position: relative;
   box-shadow:
     0 0 0 2px var(--natal-red),
-    0 2px 6px rgba(13, 12, 34, 0.12);
+    0 2px 8px rgba(13, 12, 34, 0.14);
+}
+
+html[data-natal="active"] .bmc-cta__button::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  right: 6px;
+  width: 28px;
+  height: 18px;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 8px 12px at 25% 60%, var(--natal-pine-soft), transparent),
+    radial-gradient(ellipse 8px 12px at 75% 60%, var(--natal-pine-soft), transparent),
+    radial-gradient(circle at 50% 35%, var(--natal-red) 5px, transparent 5px);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.15));
 }
 
 html[data-natal="active"] .bmc-cta__button::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  right: 12px;
-  width: 14px;
-  height: 14px;
-  background: var(--natal-red);
-  border-radius: 50%;
-  box-shadow: -10px 0 0 var(--natal-gold-soft), -5px 8px 0 var(--natal-pine-soft);
-  pointer-events: none;
+  content: none;
 }
 
-html[data-natal="active"] .bmc-cta__button {
-  position: relative;
-}
-
-/* Rodapé */
 html[data-natal="active"] .site-footer {
-  border-top-color: var(--natal-pine-soft);
+  border-top: 4px double var(--natal-pine-soft);
   background: linear-gradient(
     180deg,
     transparent 0%,
-    color-mix(in srgb, var(--natal-pine) 6%, transparent) 100%
+    color-mix(in srgb, var(--natal-pine) 10%, transparent) 100%
   );
+  position: relative;
+}
+
+html[data-natal="active"] .site-footer::before {
+  content: "";
+  display: block;
+  height: 8px;
+  margin: 0 auto var(--space-3);
+  max-width: 28rem;
+  background:
+    radial-gradient(circle at 10% 50%, #fffdf8 6px, transparent 6px),
+    radial-gradient(circle at 30% 30%, #e8f0fa 5px, transparent 5px),
+    radial-gradient(circle at 50% 60%, #fffdf8 7px, transparent 7px),
+    radial-gradient(circle at 70% 35%, #e8f0fa 5px, transparent 5px),
+    radial-gradient(circle at 90% 50%, #fffdf8 6px, transparent 6px);
+  opacity: 0.9;
 }
 
 html[data-natal="active"] .site-footer__meta::before {
@@ -253,21 +357,21 @@ html[data-natal="active"] .site-footer__meta::after {
   color: var(--natal-gold);
 }
 
-/* Tags com azevinho */
 html[data-natal="active"] .tag {
-  border-color: color-mix(in srgb, var(--natal-pine-soft) 35%, var(--border-soft));
+  border-color: color-mix(in srgb, var(--natal-pine-soft) 40%, var(--border-soft));
 }
 
 html[data-natal="active"] .tag::before {
-  content: "• ";
+  content: "✦ ";
   color: var(--natal-red);
-  font-size: 0.85em;
+  font-size: 0.75em;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .natal-light {
-    animation: none;
-    opacity: 0.85;
+  .natal-bulb {
+    animation: none !important;
+    opacity: 1;
+    filter: drop-shadow(0 0 4px var(--bulb-glow));
   }
 
   .natal-snow-layer {
@@ -278,7 +382,7 @@ html[data-natal="active"] .tag::before {
 @media print {
   html[data-natal="active"] .natal-only,
   html[data-natal="active"] .natal-snow-layer,
-  html[data-natal="active"] .natal-garland,
+  html[data-natal="active"] .natal-garland-wrap,
   html[data-natal="active"] .natal-title-hat,
   html[data-natal="active"] .natal-snow-toggle {
     display: none !important;
@@ -288,12 +392,17 @@ html[data-natal="active"] .tag::before {
   html[data-natal="active"] .bmc-cta__kicker::before,
   html[data-natal="active"] .site-footer__meta::before,
   html[data-natal="active"] .site-footer__meta::after,
-  html[data-natal="active"] .tag::before {
+  html[data-natal="active"] .tag::before,
+  html[data-natal="active"] .bmc-cta::after,
+  html[data-natal="active"] .bmc-cta__button::before,
+  html[data-natal="active"] .site-footer::before {
     content: none !important;
   }
 
   html[data-natal="active"] .post-card::before,
-  html[data-natal="active"] .section-teaser::before {
+  html[data-natal="active"] .post-card::after,
+  html[data-natal="active"] .section-teaser::before,
+  html[data-natal="active"] .section-teaser::after {
     display: none;
   }
 }
